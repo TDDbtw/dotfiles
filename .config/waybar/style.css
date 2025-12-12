@@ -38,7 +38,7 @@ window#waybar {
 }
 
 
-#clock, #battery, #cpu, #memory, #temperature, #network, #pulseaudio, #tray, #custom-media,#bluetooth,#disk {
+#clock, #battery, #cpu, #memory, #temperature, #network, #pulseaudio, #tray, #custom-media,#bluetooth,#disk,#custom-caps2esc,#hyprland-language{
     background: rgba(30, 30, 46, 0.6);
     margin: 4px 4px;
     padding: 0 12px;
@@ -134,3 +134,44 @@ margin-top:44px;
     border: 1px solid rgba(108, 112, 134, 0.4);
 
 }
+
+
+#hyprland-language {
+margin-right:4px;
+min-width: 52px;
+}
+/*     background: rgba(30, 30, 46, 0.6); */
+/*     color: #74c7ec;                     /1* nice cyan that stands out *1/ */
+/*     padding: 0 16px; */
+/*     border-radius: 12px; */
+/*     border: 1px solid rgba(108, 112, 134, 0.4); */
+/*     font-weight: bold; */
+/* } */
+
+/* #hyprland-language:hover { */
+/*     background: rgba(116, 199, 236, 0.2); */
+/* } */
+
+
+  
+#custom-caps2esc   {
+font-size:11px;
+}
+
+#custom-caps2esc.off {
+    color: #f38ba8;
+    background: rgba(243, 139, 168, 0.15);
+    border-color: #f38ba8;
+    animation: subtle-pulse 2.5s ease-in-out infinite alternate;
+}
+
+/* @keyframes subtle-pulse { */
+/*     from { opacity: 0.9; } */
+/*     to   { opacity: 1; } */
+/* } */
+
+/* #custom-caps2esc:hover, */
+/* #hyprland-language:hover { */
+/*     background: rgba(137, 180, 250, 0.25); */
+/*     transition: background 0.2s; */
+/* } */

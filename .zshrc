@@ -59,15 +59,18 @@ alias i3rc='cd .config/i3 && nvim .'
 alias picomrc='nvim .config/i3/picom.conf'
 alias update='sudo pacman -Syu'  # Assuming you're using Arch-based distro
 alias X='sudo shutdown -h now'
+alias U='sudo pacman -Syu && reboot'
 alias R='reboot'
 alias D='sudo systemctl restart display-manager'
 alias T='sudo shutdown -h'
-alias V='wayvnc 0.0.0.0 5900 --output HDMI-A-1 --render-cursor'
+alias S='sensors | grep -E "Tctl|Tdie|fan" -n'
+# alias V='wayvnc 0.0.0.0 5900 --output HDMI-A-1 --render-cursor'
 alias ls='exa --icons'
 alias ll='exa -alh --git --icons'
 alias tree='exa --tree --icons'
 alias cat='bat'  # Remember to install bat
 alias vim='nvim'
+
 
 # Git aliases
 alias gs='git status'

@@ -6,9 +6,9 @@
     "margin-bottom": 2,
     "margin-left": 0,
     "margin-right": 0,
-    "spacing": 4,
+    "spacing": 6,
     "modules-left": [ "hyprland/workspaces" ],
-    "modules-right": ["pulseaudio", "network", "bluetooth" , "disk", "cpu", "memory", "battery", "clock","tray"],
+    "modules-right": ["pulseaudio", "network", "bluetooth" , "disk", "cpu", "memory", "battery", "clock", "custom/caps2esc", "hyprland/language", "tray"],
 
     // Modern color scheme with accent colors
     "colors": {
@@ -60,16 +60,16 @@
     "pulseaudio": {
       "format": "{icon} {volume}%",
       "format-muted": "󰖁 Muted",  
-        "format-bluetooth": " {volume}%",  
-        "format-icons": {
-          "headphone": "",
-          "hands-free": "",
-          "headset": "",
-          "phone": "",
-          "portable": "",
-          "car": "",
-          "default": ["󰕿", "󰖀", "󰕾"]  
-        },
+      "format-bluetooth": " {volume}%",  
+      "format-icons": {
+        "headphone": "",
+        "hands-free": "",
+        "headset": "",
+        "phone": "",
+        "portable": "",
+        "car": "",
+        "default": ["󰕿", "󰖀", "󰕾"]  
+      },
       "scroll-step": 5,
       "on-click": "pavucontrol",
       "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
@@ -141,6 +141,22 @@
       "interval": 10
     },
 
+    "hyprland/language": {
+      "format": "  {}",
+      "format-en-dvp": "DV",
+      "format-en": "QW",
+      "on-click": "hyprctl switchxkblayout all next",
+      "tooltip-format": ":{}"
+    },
+
+    "custom/caps2esc": {
+      "format": "{}",
+      "return-type": "json",
+      "exec": "~/.config/waybar/scripts/caps2esc.sh status",
+      "on-click": "~/.config/waybar/scripts/caps2esc.sh toggle && pkill -RTMIN+8 waybar",
+      "interval": 10,
+      "escape": true
+    },
     "tray": {
       "icon-size": 16,
       "spacing": 8
