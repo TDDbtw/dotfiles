@@ -1,165 +1,174 @@
 {
   "layer": "top",
-    "position": "top",
-    "height": 32,
-    "margin-top": 1,
-    "margin-bottom": 2,
-    "margin-left": 0,
-    "margin-right": 0,
-    "spacing": 6,
-    "modules-left": [ "hyprland/workspaces" ],
-    "modules-right": ["pulseaudio", "network", "bluetooth" , "disk", "cpu", "memory", "battery", "clock", "custom/caps2esc", "hyprland/language", "tray"],
+  "position": "top",
+  "height": 32,
+  "margin-top": 4,
+  "margin-bottom": 0,
+  "margin-left": 6,
+  "margin-right": 6,
+  "spacing": 2,
 
-    // Modern color scheme with accent colors
-    "colors": {
-      "background": "rgba(30, 30, 46, 0.7)",
-      "background-alt": "rgba(25, 25, 38, 0.7)",
-      "foreground": "#cdd6f4",
-      "accent": "#89b4fa",
-      "urgent": "#f38ba8",
-      "warning": "#fab387"
-    },
+  "modules-left":   [ "hyprland/workspaces", "custom/spotube" ],
+  "modules-center": [ "clock" ],
+  "modules-right":  [
+    "cpu", "memory", "custom/temp", "disk",
+    "network","custom/vnstat", "bluetooth", "wireplumber",
+    "battery", "hyprland/language", "custom/caps2esc", "tray"
+  ],
 
-    "hyprland/workspaces": {
-      "format": "{name}",
-      "format-icons": {
-        "1": "1",
-        "2": "2",
-        "3": "3",
-        "4": "4",
-        "5": "5",
-        "6": "6",
-        "7": "7",
-        "8": "8",
-        "9": "9",
-        "urgent": "",
-        "active": "",
-        "default": ""
-      },
-      "on-click": "activate",
-      "active-only": false,
-      "persistent_workspaces": {
-        "1": [],
-        "2": [],
-        "3": [],
-        "4": [],
-        "5": [],
-        "6": [],
-        "7": [],
-        "8": [],
-        "9": []
+  "hyprland/workspaces": {
+    "format": "{name}",
+    "on-click": "activate",
+    "active-only": false,
+    "persistent_workspaces": {
+      "1": [], "2": [], "3": [], "4": [], "5": [],
+      "6": [], "7": [], "8": [], "9": []
+    }
+  },
+
+  "clock": {
+    "interval": 1,
+    "format": "  {:%a %d %b  %H:%M:%S}",
+    "format-alt": "  {:%Y-%m-%d}",
+    "tooltip-format": "<tt>{calendar}</tt>",
+    "calendar": {
+      "mode": "month",
+      "on-scroll": 1,
+      "format": {
+        "months": "<span color='#@accent_brightcyan'><b>{}</b></span>",
+        "days":     "<span color='#@fg_main'>{}</span>",
+        "weekdays": "<span color='#@accent_indigo'><b>{}</b></span>",
+        "today":    "<span color='#@accent_coral'><b><u>{}</u></b></span>"
       }
     },
+    "on-click-right": "gnome-calendar || thunderbird -calendar"
+  },
 
-    "clock": {
-      "interval": 1,
-      "format": "  {:%A %d.%B %H:%M:%S}",
-      "tooltip-format": "{:%c}"
-    },
+  "cpu": {
+    "format": " {usage}%",
+    "interval": 3,
+    "tooltip-format": "CPU: {usage}%\nLoad: {load}",
+    "on-click": "kitty --title btop btop",
+    "states": { "warning": 70, "critical": 90 }
+  },
 
-    "pulseaudio": {
-      "format": "{icon} {volume}%",
-      "format-muted": "󰖁 Muted",  
-      "format-bluetooth": " {volume}%",  
-      "format-icons": {
-        "headphone": "",
-        "hands-free": "",
-        "headset": "",
-        "phone": "",
-        "portable": "",
-        "car": "",
-        "default": ["󰕿", "󰖀", "󰕾"]  
-      },
-      "scroll-step": 5,
-      "on-click": "pavucontrol",
-      "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
-      "on-scroll-up": "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+",
-      "on-scroll-down": "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"
-    },
+  "memory": {
+    "format": " {percentage}%",
+    "interval": 5,
+    "tooltip-format": "RAM: {used:0.1f}G / {total:0.1f}G\nSwap: {swapUsed:0.1f}G / {swapTotal:0.1f}G",
+    "on-click": "kitty --title btop btop",
+    "states": { "warning": 75, "critical": 90 }
+  },
 
-    "bluetooth": {
-      "format": "󰂯 {status}",
-      "format-disabled": "󰂲 Off",
-      "format-enabled": "󰂯 On",
-      "format-connected": "󰂯 {num_connections} Connected",
-      "format-error": "󰂲 Error",
-      "tooltip-format": "Bluetooth: {status}",
-      "tooltip-format-enabled": "Bluetooth: On\nAdapter: {controller_alias}\nAddress: {controller_address}",
-      "tooltip-format-connected": "Bluetooth: Connected\nAdapter: {controller_alias}\nAddress: {controller_address}\nDevices:\n{device_enumerate}",
-      "tooltip-format-enumerate-connected": "{device_alias} ({device_address})",
-      "tooltip-format-error": "Bluetooth: Error\nCheck if bluetooth service is running",
-      "on-click": "bluetoothctl power toggle",
-      "on-click-right": "blueman-manager"
-    },
-    "network": {
-      "format-wifi": " {essid}",
-      "format-ethernet": "󰈀 {ifname}",
-      "format-disconnected": " Offline",
-      "tooltip-format": "{ifname}: {ipaddr}/{cidr}",
-      "interval": 5,
-    },
+  "custom/temp": {
+    "format": "{}",
+    "return-type": "json",
+    "interval": 2,
+    "exec": "~/.config/waybar/scripts/temp.sh",
+    "escape": true,
+    "tooltip": true,
+    "on-click": "kitty --title btop btop"
+  },
 
-    "disk": {
-      "format": "󰋊 {free}",
-      "interval": 30,
-      "path": "/",
-      "tooltip-format": "{used} used out of {total} ({percentage_used}%)",
-      "on-click": "kitty df -h"
-    },
+  "disk": {
+    "format": "󰋊 {free}",
+    "interval": 30,
+    "path": "/home/dude/Downloads",
+    "tooltip-format": "{path}\nUsed: {used} / {total} ({percentage_used}%)\nFree: {free} ({percentage_free}%)",
+    "on-click": "kitty --title ranger  ranger",
+    "states": { "warning": 80, "critical": 95 }
+  },
 
-    "cpu": {
-      "format": " {usage}%",
-      "interval": 5,
-      "tooltip": false,
-      "on-click": "kitty btop"
-    },
+  "network": {
+    "format-wifi":       " {essid}",
+    "format-ethernet":   "󰈀 {ifname}",
+    "format-disconnected": "󰤭 Offline",
+    "format-linked":     "󰤭 {ifname} (no IP)",
+    "interval": 5,
+    "tooltip-format-wifi":     "{essid} ({signalStrength}%)\n{ifname}: {ipaddr}/{cidr}\n⇡ {bandwidthUpBits}  ⇣ {bandwidthDownBits}",
+    "tooltip-format-ethernet": "{ifname}: {ipaddr}/{cidr}\n⇡ {bandwidthUpBits}  ⇣ {bandwidthDownBits}",
+    "on-click": "kitty --title nmtui nmtui"
+  },
 
-    "memory": {
-      "format": " {percentage}%",
-      "interval": 5,
-      "tooltip": false,
-      "on-click": "kitty btm"
-    },
+  "bluetooth": {
+    "format":           "󰂯",
+    "format-disabled":  "󰂲",
+    "format-connected": "󰂯 {num_connections}",
+    "format-connected-battery": "󰂯 {device_battery_percentage}%",
+    "tooltip-format":              "Bluetooth {status}",
+    "tooltip-format-connected":    "{device_enumerate}",
+    "tooltip-format-enumerate-connected": "  {device_alias} ({device_address})",
+    "tooltip-format-enumerate-connected-battery": "  {device_alias} ({device_address}) {device_battery_percentage}%",
+    "on-click":       "bluetoothctl power on",
+    "on-click-right": "blueman-manager"
+  },
 
-    "temperature": {
-      "format": " {temperatureC}°C",
-      "critical-threshold": 80,
-      "interval": 2,
-      "tooltip": false
-    },
+  "wireplumber": {
+    "format":           "{icon} {volume}%",
+    "format-muted":     "󰖁 Muted",
+    "format-bluetooth": "󰂯 {volume}%",
+    "format-bluetooth-muted": "󰂲 Muted",
+    "format-icons": ["󰕿", "󰖀", "󰕾"],
+    "max-volume": 100,
+    "scroll-step": 5,
+    "tooltip-format": "{node_name}\nVolume: {volume}%",
+    "on-click":        "pavucontrol",
+    "on-click-right":  "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
+  },
 
-    "battery": {
-      "states": {
-        "warning": 30,
-        "critical": 15
-      },
-      "format": "{icon} {capacity}%",
-      "format-charging": " {capacity}%",
-      "format-plugged": " {capacity}%",
-      "format-alt": "{time} {icon}",
-      "format-icons": ["", "", "", "", ""],
-      "interval": 10
-    },
+  "battery": {
+    "states": { "good": 80, "warning": 30, "critical": 15 },
+    "format":          "{icon} {capacity}%",
+    "format-charging": " {capacity}%",
+    "format-plugged":  " {capacity}%",
+    "format-alt":      "{icon} {time}",
+    // "format-icons":    ["", "", "", "", ""],
+    "format-icons": ["", "", "", "", ""],
+    "interval": 10,
+    "tooltip-format": "Battery: {capacity}%\n{timeTo}\nPower draw: {power}W"
+  },
 
-    "hyprland/language": {
-      "format": "  {}",
-      "format-en-dvp": "DV",
-      "format-en": "QW",
-      "on-click": "hyprctl switchxkblayout all next",
-      "tooltip-format": ":{}"
-    },
+  "hyprland/language": {
+    "format": "  {}",
+    "format-en": "EN",
+    "format-en-dvp": "DV",
+    "on-click": "hyprctl switchxkblayout all next",
+    "tooltip-format": "Layout: {}"
+  },
 
-    "custom/caps2esc": {
-      "format": "{}",
-      "return-type": "json",
-      "exec": "~/.config/waybar/scripts/caps2esc.sh status",
-      "on-click": "~/.config/waybar/scripts/caps2esc.sh toggle && pkill -RTMIN+8 waybar",
-      "interval": 10,
-      "escape": true
-    },
-    "tray": {
-      "icon-size": 16,
-      "spacing": 8
-    }
+  "custom/caps2esc": {
+    "format": "{}",
+    "return-type": "json",
+    "exec": "~/.config/waybar/scripts/caps2esc.sh status",
+    "on-click": "~/.config/waybar/scripts/caps2esc.sh toggle && pkill -RTMIN+8 waybar",
+    "interval": 10,
+    "escape": true,
+    "tooltip": true
+  },
+
+  "custom/spotube": {
+    "format": "{}",
+    "return-type": "json",
+    "max-length": 45,
+    "exec": "~/.config/waybar/scripts/spotube.sh",
+    "on-click":       "playerctl --player=firefox play-pause",
+    "on-click-right": "spotube",
+    "on-scroll-up":   "playerctl --player=firefox next",
+    "on-scroll-down": "playerctl --player=firefox previous",
+    "interval": 2,
+    "escape": true
+  },
+  "custom/vnstat": {
+    "exec": "~/.config/waybar/scripts/vnstat.sh",
+    "return-type": "json",
+    "interval": 30,
+    "on-click": "~/.config/waybar/scripts/vnstat.sh cycle",
+    "tooltip": true
+  },
+
+  "tray": {
+    "icon-size": 15,
+    "spacing": 6,
+    "show-passive-items": true
+  }
 }
-

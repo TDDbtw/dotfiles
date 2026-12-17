@@ -4,7 +4,13 @@ if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]
 fi
 
 # Path to oh-my-zsh installation
+export BUN_INSTALL="$HOME/.bun"
+export PATH="$BUN_INSTALL/bin:$PATH"
+export PATH=~/.npm-global/bin:$PATH
+export PATH="$HOME/.config/.tmuxifier/bin:$PATH"
+export PATH="$HOME/.opencode/bin:$PATH"
 export ZSH="$HOME/.oh-my-zsh"
+export PATH="$HOME/.cargo/bin:$PATH"
 
 
 
@@ -24,7 +30,6 @@ export TERM="xterm-kitty"
 [ -f ~/.fzf.zsh ] && source ~/.fzf.zsh
 
 # Tmuxifier
-export PATH="$HOME/.config/.tmuxifier/bin:$PATH"
 eval "$(tmuxifier init -)"
 
 # Powerlevel10k
@@ -57,21 +62,14 @@ alias hrc='cd .config/hypr && nvim .'
 alias tmuxrc='cd .config/tmux && nvim .'
 alias i3rc='cd .config/i3 && nvim .'
 alias picomrc='nvim .config/i3/picom.conf'
-alias update='sudo pacman -Syu'  # Assuming you're using Arch-based distro
-alias X='sudo shutdown -h now'
-alias U='sudo pacman -Syu && reboot'
-alias R='reboot'
-alias D='sudo systemctl restart display-manager'
-alias T='sudo shutdown -h'
-alias S='sensors | grep -E "Tctl|Tdie|fan" -n'
-# alias V='wayvnc 0.0.0.0 5900 --output HDMI-A-1 --render-cursor'
+alias update='sudo pacman -Syu && yay -Syu'  # Assuming you're using Arch-based distro
 alias ls='exa --icons'
 alias ll='exa -alh --git --icons'
 alias tree='exa --tree --icons'
 alias cat='bat'  # Remember to install bat
 alias vim='nvim'
-
-
+alias vu='wpctl set-volume       @DEFAULT_AUDIO_SINK@ 2%+'
+alias vd='wpctl set-volume       @DEFAULT_AUDIO_SINK@       2%-'
 # Git aliases
 alias gs='git status'
 alias ga='git add'
@@ -83,24 +81,25 @@ alias gl='git log --oneline --graph --decorate'
 alias tn='tmux new -s'
 alias ta='tmux attach -t'
 alias tl='tmux list-sessions'
-alias op='tmuxifier load-session test'
-alias ds='tmuxifier load-session dsa'
-alias d='tmuxifier load-session d3'
-alias ce='tmuxifier load-session ce'
-alias in='tmuxifier load-session intake'
-alias fd='tmuxifier load-session fd'
-alias f='tmuxifier load-session FullD'
-alias re='tmuxifier load-session ts'
-alias nr='tmuxifier load-session nr'
-alias rd='tmuxifier load-session rd'
+
+alias c='/home/dude/Tools/G/bin/python -m cyberdrop_dl download'
+alias T='sudo shutdown -h'
+alias G='cd Tools/G ; source bin/activate'
+alias g='gallery-dl'
+# alias c='cyberdrop-dl'
+alias I='gallery-dl --cookies ~/Tools/G/instagram_cookies.txt'
+alias t='gallery-dl --cookies ~/Tools/G/x_cookies.txt'
+alias U='sudo pacman -Rns'
+alias X='sudo shutdown -h now'
+alias R='reboot'
+alias D='sudo systemctl restart display-manager'
+alias S='sensors | grep -E "Tctl|Tdie|fan" -n'
+alias V='wayvnc 0.0.0.0 5900 --output HDMI-A-1 --render-cursor'
+alias E='is-fast'
 
 
 # alias ds='code ~/JS_DSA_Learning/prime '
 # DB aliases
-alias db='sudo systemctl start mongodb'
-alias pg='sudo -u postgres psql'
-alias dbs='sudo systemctl stop mongodb'
-alias pr='cd Projects'
 # Dotfiles alias
 alias dotfiles='/usr/bin/git --git-dir=/home/dude/.dotfiles/ --work-tree=/home/dude'
 
@@ -114,9 +113,24 @@ fi
 [ -s "/home/dude/.bun/_bun" ] && source "/home/dude/.bun/_bun"
 
 # bun
-export BUN_INSTALL="$HOME/.bun"
-export PATH="$BUN_INSTALL/bin:$PATH"
-export PATH=~/.npm-global/bin:$PATH
 
-eval "$(pyenv init -)"
-eval "$(pyenv virtualenv-init -)"
+
+# eval "$(pyenv init -)"
+# eval "$(pyenv virtualenv-init -)"
+
+# opencode
+# export PATH=/home/dude/.opencode/bin:$PATH
+
+# Added by LM Studio CLI (lms)
+export PATH="$PATH:/home/dude/.lmstudio/bin"
+# End of LM Studio CLI section
+
+
+# Added by Unsloth installer
+export PATH="$HOME/.local/bin:$PATH"
+
+# >>> grok installer >>>
+export PATH="$HOME/.grok/bin:$PATH"
+fpath=(~/.grok/completions/zsh $fpath)
+autoload -Uz compinit && compinit -C
+# <<< grok installer <<<

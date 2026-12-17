@@ -12,7 +12,7 @@ vim.api.nvim_create_autocmd("FileType", {
     vim.api.nvim_buf_set_keymap(0, 'n', '<Leader>ns', ':NodeInspectStepOver<CR>', {noremap = true, silent = true})
     vim.api.nvim_buf_set_keymap(0, 'n', '<Leader>nI', ':NodeInspectStepInto<CR>', {noremap = true, silent = true})
     vim.api.nvim_buf_set_keymap(0, 'n', '<Leader>no', ':NodeInspectStepOut<CR>', {noremap = true, silent = true})
-    vim.api.nvim_buf_set_keymap(0, 'n', '<Leader>nc', ':NodeInspectContinue<CR>', {noremap = true, silent = true})
+    vim.api.nvim_buf_set_keymap(0, 'n', '<Leader>nC', ':NodeInspectContinue<CR>', {noremap = true, silent = true})
   end
 })
 

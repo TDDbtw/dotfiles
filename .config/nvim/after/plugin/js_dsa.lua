@@ -14,7 +14,7 @@ vim.api.nvim_create_autocmd("FileType", {
     if vim.bo.filetype == "javascriptreact" or vim.bo.filetype == "typescriptreact" then
       vim.api.nvim_buf_set_keymap(0, 'i', '<C-j>', '<></><Left><Left>', { noremap = true, silent = true })
       vim.api.nvim_buf_set_keymap(0, 'i', '<C-k>', '<div></div><Left><Left><Left><Left><Left><Left>', { noremap = true, silent = true })
-      vim.api.nvim_buf_set_keymap(0, 'i', '<C-c>', ' className=""<Left>', { noremap = true, silent = true })
+      vim.api.nvim_buf_set_keymap(0, 'i', '<M-c>', ' className=""<Left>', { noremap = true, silent = true })
 
       -- Insert basic React functional component
       vim.api.nvim_buf_set_keymap(0, 'n', '<Leader>rc', [[:call append(line('.'), ['import React from "react";', '', 'function ComponentName() {', '  return (', '    <div>', '      ', '    </div>', '  );', '}', '', 'export default ComponentName;'])<CR>]], { noremap = true, silent = true })

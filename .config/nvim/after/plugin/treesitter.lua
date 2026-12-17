@@ -1,26 +1,31 @@
+-- Setup nvim-treesitter
+local ts = require('nvim-treesitter')
+ts.setup({})
 
-require'nvim-treesitter.configs'.setup {
-  ensure_installed = { "vim", "vimdoc", "query", "typescript", "javascript", "css", "pug", "markdown", "lua", "html" },
-
-  sync_install = false,
-  auto_install = true,
-
-  highlight = {
-    enable = true,
-    additional_vim_regex_highlighting = false,
-  },
-
-  indent = {
-    enable = true,
-  },
-
-  incremental_selection = {
-    enable = true,
-    keymaps = {
-      init_selection = "<CR>",
-      node_incremental = "<CR>",
-      scope_incremental = "<S-CR>",
-      node_decremental = "<BS>",
-    },
-  },
+-- Ensure standard parsers are installed
+local parsers = {
+  "vim", "vimdoc", "query", "lua",
+  "typescript", "javascript", "tsx",
+  "html", "css", "markdown", "markdown_inline",
+  "json", "bash", "python", "pug"
 }
+
+pcall(function()
+  ts.install(parsers)
+end)
+
+-- Enable treesitter highlighting and indentation natively
+vim.api.nvim_create_autocmd('FileType', {
+  pattern = '*',
+  callback = function()
+    pcall(vim.treesitter.start)
+    pcall(function()
+      vim.bo.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+    end)
+  end,
+})
+
+-- Remap built-in incremental selection keys to match old treesitter keymaps
+vim.keymap.set('n', '<CR>', 'van', { remap = true, silent = true, desc = 'Init/expand selection' })
+vim.keymap.set('x', '<CR>', 'an', { remap = true, silent = true, desc = 'Expand selection' })
+vim.keymap.set('x', '<BS>', 'in', { remap = true, silent = true, desc = 'Shrink selection' })
